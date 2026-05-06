@@ -1,0 +1,174 @@
+{
+  "name": "Leads DLVsolutions",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "leads-dlvsolutions",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -320,
+        -16
+      ],
+      "id": "5e027272-73e0-483b-8840-f771d870f032",
+      "name": "Webhook",
+      "webhookId": "78a6fc30-2c69-42d8-b1fb-f25fc9ff7115"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "19CsFFX4N1v6X77ZTm8lpPHGfq6EI72fsg8HXHT0zv9A",
+          "mode": "list",
+          "cachedResultName": "DLVsolutions ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19CsFFX4N1v6X77ZTm8lpPHGfq6EI72fsg8HXHT0zv9A/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19CsFFX4N1v6X77ZTm8lpPHGfq6EI72fsg8HXHT0zv9A/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Nombre": "={{ $json.body.name }}",
+            "Negocio": "={{ $json.body.business }}",
+            "WhatsApp ": "={{ $json.body.whatsapp }}",
+            "Sector": "= {{ $json.body.sector }}",
+            "Fecha": "= {{ $json.body.submittedAt }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Nombre",
+              "displayName": "Nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Negocio",
+              "displayName": "Negocio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "WhatsApp ",
+              "displayName": "WhatsApp ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Sector",
+              "displayName": "Sector",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Fecha",
+              "displayName": "Fecha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -80,
+        -16
+      ],
+      "id": "1fff9d31-b932-4dae-87b6-32d811ae6d04",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "aXtf1ffZKO77LLWJ",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "=1566520190",
+        "text": "=🔔 Nuevo Lead DLVsolutions!\n\n👤 Nombre: {{ $('Webhook').item.json.body.name }}\n🏢 Negocio: {{ $('Webhook').item.json.body.business }}\n📱 WhatsApp: {{ $('Webhook').item.json.body.whatsapp }}\n💼 Sector: {{ $('Webhook').item.json.body.sector }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        160,
+        -16
+      ],
+      "id": "4a6cbc15-de48-4cb7-b9d4-04b7a6c0e8c5",
+      "name": "Send a text message",
+      "webhookId": "d3560e08-cf8d-48d3-b73c-9dcf901f1e9d",
+      "credentials": {
+        "telegramApi": {
+          "id": "r9DGtL2j2XHM5yzJ",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "7cd1eeee-bd1b-4ff2-8d6b-370be15a412e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "89c90fe3ba187f20d35075cbb81e586e1960ade789de33b6725feb898896178d"
+  },
+  "id": "uSI75Cxz3XU0yf35",
+  "tags": []
+}
